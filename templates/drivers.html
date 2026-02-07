@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <form action="/add_driver" method="POST" class="card p-3 shadow-sm">
+            <h5>Добавить водителя</h5>
+            <input type="text" name="user_id" placeholder="Telegram ID" class="form-control mb-2" required>
+            <input type="text" name="name" placeholder="Имя" class="form-control mb-2" required>
+            <button class="btn btn-success">Добавить</button>
+        </form>
+    </div>
+    <div class="col-md-8">
+        <table class="table bg-white shadow-sm">
+            <thead><tr><th>ID</th><th>Имя</th><th>Действие</th></tr></thead>
+            <tbody>
+                {% for d in drivers %}
+                <tr><td>{{ d[0] }}</td><td>{{ d[1] }}</td><td><a href="/delete_driver/{{d[0]}}" class="btn btn-danger btn-sm">Удалить</a></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

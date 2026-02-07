@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>📋 Последние действия</h2>
+<table class="table bg-white shadow-sm">
+    <thead><tr><th>Время</th><th>Пользователь</th><th>Действие</th><th>Причина</th></tr></thead>
+    <tbody>
+        {% for log in logs %}
+        <tr><td>{{ log[5]|datetime }}</td><td>{{ log[2] }} ({{ log[1] }})</td><td>{{ log[3] }}</td><td>{{ log[4] }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

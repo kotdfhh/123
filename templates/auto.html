@@ -1,0 +1,48 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <form action="/auto_messages" method="POST" enctype="multipart/form-data" class="card p-3 shadow-sm">
+            <h5 class="mb-3">➕ Настроить авто-рассылку</h5>
+            
+            <div class="mb-2">
+                <label>Интервал (минут):</label>
+                <input type="number" name="interval" value="60" class="form-control" required>
+            </div>
+            
+            <div class="mb-2">
+                <label>Текст сообщения:</label>
+                <textarea name="message" placeholder="Например: Покупайте рекламу..." class="form-control" rows="4" required></textarea>
+            </div>
+            
+            <div class="mb-3">
+                <label>Фото (необязательно):</label>
+                <input type="file" name="photo" class="form-control">
+            </div>
+            
+            <button type="submit" class="btn btn-primary w-100">Запустить цикл 🔄</button>
+        </form>
+    </div>
+    
+    <div class="col-md-7">
+        <h5>🟢 Активные рассылки</h5>
+        {% if not msgs %}
+            <p class="text-muted">Нет активных задач.</p>
+        {% endif %}
+        
+        {% for m in msgs %}
+        <div class="card p-3 mb-2 shadow-sm border-start border-4 border-success">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>⏱ Каждые {{ m[3] }} мин.</strong>
+                    <br>
+                    <small class="text-muted">Текст:</small> {{ m[1][:50] }}...
+                    {% if m[2] %} <br><span class="badge bg-secondary">📸 С фото</span> {% endif %}
+                </div>
+                <a href="/delete_auto/{{ m[0] }}" class="btn btn-outline-danger btn-sm">Удалить</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
